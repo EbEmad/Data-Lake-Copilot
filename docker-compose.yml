@@ -1,0 +1,32 @@
+services:
+  lakehouse-catalog:
+    image: postgres:15
+    profiles: [lakehouse, all]
+    environment:
+      POSTGRES_USER: ${LAKEHOUSE_CATALOG_USER:-lakehouse}
+      POSTGRES_PASSWORD: ${LAKEHOUSE_CATALOG_PASSWORD:-change-me}
+      POSTGRES_DB: lakehouse_catalog
+    volumes:
+      - lakehouse-catalog-data:/var/lib/postgresql/data
+    
+    networks: [default, nb-internal]
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER:-lakehouse} -d $${POSTGRES_DB:-lakehouse_catalog}",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 300s
+
+
+networks:
+  nb-internal:
+    name: DataHub-internal
+    internal: true
+
+volumes:
+  lakehouse-catalog-data:
