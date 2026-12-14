@@ -1,0 +1,13 @@
+resources:
+  jobs:
+    New_Job_2026_12_14_13_08_39:
+      name: New Job 2026-12-14 13:08:39
+      tasks:
+        - task_key: Data-Lake
+          notebook_task:
+            notebook_path: ../src/notebooks/testing.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/ebemad8@gmail.com
